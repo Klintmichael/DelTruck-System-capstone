@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Logo styling to remove white background */
+.logo-image {
+  /* Remove white background using multiply blend mode */
+  /* This makes white areas transparent while preserving colors */
+  mix-blend-mode: multiply;
+  background: transparent;
+  /* Ensure crisp rendering */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* Alternative: If multiply doesn't work well, use screen blend mode on dark backgrounds */
+@media (prefers-color-scheme: light) {
+  .logo-image {
+    mix-blend-mode: multiply;
+  }
+}
